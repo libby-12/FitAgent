@@ -5,3 +5,4 @@
 - Obtain approval for each proposed replacement of user-facing text before applying it. Approved replacements do not require repeated confirmation.
 - Keep purple as the consistent visual theme across application pages. Reuse the shared brand resources and header when appropriate.
 - Do not add code comments stating that code was generated or written with AI assistance. Use ordinary explanatory comments about purpose and behavior when useful.
+- Preserve Windows CRLF line endings when editing C#, XAML, project, and solution files to avoid Visual Studio line-ending dialogs.

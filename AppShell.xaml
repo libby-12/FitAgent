@@ -8,6 +8,12 @@
     FlowDirection="LeftToRight"
     Title="FitAgent">
 
+    <!-- First ShellContent is the startup page while working on the image screen. -->
+    <ShellContent
+        Title="SignUpPic"
+        ContentTemplate="{DataTemplate views:SignUpPic}"
+        Route="SignUpPic" />
+
     <ShellContent
         Title="Sign Up"
         ContentTemplate="{DataTemplate views:SignUp}"
