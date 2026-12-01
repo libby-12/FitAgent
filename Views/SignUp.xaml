@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
@@ -96,10 +96,41 @@
                             Style="{StaticResource AuthEntry}" />
                     </Border>
                     <Label
+                        Text="{x:Static helper:AppMessages.InvalidPhone}"
+                        IsVisible="{Binding ShowPhoneError}"
+                        TextColor="#FFB4AB"
+                        FontSize="12"
+                        Margin="4,-8,0,0" />
+                    <Label
                         Text="{x:Static helper:AppMessages.PhoneGuidance}"
                         TextColor="{StaticResource BrandMutedText}"
                         FontSize="12"
                         Margin="4,-8,0,0" />
+                    <Border
+                        WidthRequest="112"
+                        HeightRequest="112"
+                        HorizontalOptions="Center"
+                        Stroke="{StaticResource BrandPurple}"
+                        StrokeThickness="2"
+                        BackgroundColor="#FAFAFA"
+                        Padding="4"
+                        Margin="0,6,0,6">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="56" />
+                        </Border.StrokeShape>
+                        <ImageButton
+                            x:Name="ProfilePhotoButton"
+                            Source="{Binding UserImageSource}"
+                            Clicked="GetImage"
+                            Aspect="AspectFill"
+                            BackgroundColor="Transparent"
+                            Padding="0"
+                            SemanticProperties.Description="Profile Photo">
+                            <ImageButton.Clip>
+                                <EllipseGeometry Center="50,50" RadiusX="50" RadiusY="50" />
+                            </ImageButton.Clip>
+                        </ImageButton>
+                    </Border>
                     <Button
                         Text="Sign Up"
                         Command="{Binding SignUpCommand}"

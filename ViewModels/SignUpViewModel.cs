@@ -1,4 +1,4 @@
-using FitAgent.Helper;
+﻿using FitAgent.Helper;
 using FitAgent.Models;
 using FitAgent.Services;
 using System;
@@ -130,9 +130,30 @@ namespace FitAgent.ViewModels
                 _phone = value;
                 SignUpMessageVisible = false;
                 OnPropertyChanged();
+                OnPropertyChanged(nameof(ShowPhoneError));
                 ((Command)SignUpCommand).ChangeCanExecute();
             }
         }
+
+        public bool ShowPhoneError => !string.IsNullOrWhiteSpace(Phone) && !AuthInput.IsPhoneValid(Phone);
+
+        private string? _userImageBase64;
+        public string? UserImageBase64
+        {
+            get => _userImageBase64;
+            set
+            {
+                if (_userImageBase64 == value) return;
+                _userImageBase64 = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(UserImageSource));
+            }
+        }
+
+        // The default image is an app resource, not a copy stored for each user.
+        public ImageSource UserImageSource => string.IsNullOrEmpty(UserImageBase64)
+            ? ImageSource.FromFile("userprofilepic.png")
+            : ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(UserImageBase64)));
 
         // Both the icon and accessibility description follow the same visibility state.
         public string PasswordIconCode => EntryAsPassword
@@ -181,7 +202,8 @@ namespace FitAgent.ViewModels
                     LastName = LastName,
                     UEmail = UserName,
                     UPassword = UserPassword,
-                    Phone = AuthInput.NormalizePhone(Phone)
+                    Phone = AuthInput.NormalizePhone(Phone),
+                    UserImageBase64 = UserImageBase64
                 };
 
                 _db.AddUser(newUser); 
@@ -199,6 +221,7 @@ namespace FitAgent.ViewModels
         // Shell can reuse the page, so clear the form when leaving.
         public void ResetForm()
         {
+            UserImageBase64 = null;
             FirstName = string.Empty;
             LastName = string.Empty;
             UserName = string.Empty;

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+﻿<?xml version="1.0" encoding="UTF-8" ?>
 <Shell
     x:Class="FitAgent.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
@@ -7,12 +7,6 @@
     xmlns:views="clr-namespace:FitAgent.Views"
     FlowDirection="LeftToRight"
     Title="FitAgent">
-
-    <!-- First ShellContent is the startup page while working on the image screen. -->
-    <ShellContent
-        Title="SignUpPic"
-        ContentTemplate="{DataTemplate views:SignUpPic}"
-        Route="SignUpPic" />
 
     <ShellContent
         Title="Sign Up"
@@ -23,5 +17,11 @@
         Title="Sign In"
         ContentTemplate="{DataTemplate views:SignIn}"
         Route="SignIn" />
+
+    <ShellContent
+        Title="SignUpPic"
+        ContentTemplate="{DataTemplate views:SignUpPic}"
+        Route="SignUpPic" />
+
 
 </Shell>
