@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:FitAgent.ViewModels"
+             xmlns:views="clr-namespace:FitAgent.Views"
+             x:Class="FitAgent.Views.HomePage"
+             x:DataType="viewModels:HomeViewModel"
+             Title="Home" Shell.NavBarIsVisible="False"
+             FlowDirection="LeftToRight" Background="{StaticResource BrandPageBackground}">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="24,36,24,24" Spacing="28"
+                                 MaximumWidthRequest="460" HorizontalOptions="Fill">
+                <views:BrandHeader />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <VerticalStackLayout Spacing="8" VerticalOptions="Center">
+                        <Label Text="{Binding FirstName, StringFormat='Hi, {0}'}"
+                               Style="{StaticResource AuthHeading}" LineBreakMode="WordWrap" />
+                        <Label Text="A workout that fits your day"
+                               TextColor="{StaticResource BrandMutedText}" FontSize="14" />
+                    </VerticalStackLayout>
+                    <Border Grid.Column="1" WidthRequest="56" HeightRequest="56"
+                            VerticalOptions="Center" Padding="2" StrokeThickness="2"
+                            Stroke="{StaticResource BrandLilac}" BackgroundColor="#FAFAFA">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="28" />
+                        </Border.StrokeShape>
+                        <ImageButton Source="{Binding UserImageSource}" Command="{Binding OpenProfileCommand}"
+                                     Aspect="AspectFill" BackgroundColor="Transparent" Padding="0"
+                                     SemanticProperties.Description="Profile">
+                            <ImageButton.Clip>
+                                <EllipseGeometry Center="24,24" RadiusX="24" RadiusY="24" />
+                            </ImageButton.Clip>
+                        </ImageButton>
+                    </Border>
+                </Grid>
+                <Border Style="{StaticResource AuthCard}" Stroke="{StaticResource BrandPurple}">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#42266B" Offset="0" />
+                            <GradientStop Color="{StaticResource BrandSurface}" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="Your first workout" FontSize="24" FontAttributes="Bold"
+                               TextColor="{StaticResource BrandText}" />
+                        <Label Text="Tell us how you feel today. We will build a workout around you."
+                               FontSize="15" TextColor="{StaticResource BrandMutedText}" />
+                    </VerticalStackLayout>
+                </Border>
+                <VerticalStackLayout Spacing="8">
+                    <Button Text="Create My Workout" IsEnabled="False" Style="{StaticResource AuthButton}" />
+                    <Label Text="Coming soon" FontSize="12" HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource BrandMutedText}" />
+                </VerticalStackLayout>
+                <Button Text="Sign out" Command="{Binding SignOutCommand}"
+                        Style="{StaticResource BrandSecondaryButton}" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <Border Grid.Row="1" BackgroundColor="{StaticResource BrandSurface}"
+                Stroke="{StaticResource BrandOutline}" Padding="12,10">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" MaximumWidthRequest="460"
+                  HorizontalOptions="Fill">
+                <VerticalStackLayout VerticalOptions="Center" Spacing="6">
+                    <Label Text="Home" FontSize="14" FontAttributes="Bold"
+                           TextColor="{StaticResource BrandLilac}" HorizontalTextAlignment="Center" />
+                    <BoxView HeightRequest="3" WidthRequest="22" CornerRadius="2"
+                             HorizontalOptions="Center" Color="{StaticResource BrandPurple}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="0">
+                    <Button Text="History" IsEnabled="False" BackgroundColor="Transparent"
+                            TextColor="{StaticResource BrandMutedText}" FontSize="14" Padding="4,0"
+                            MinimumHeightRequest="44" />
+                    <Label Text="Coming soon" FontSize="11" HorizontalTextAlignment="Center"
+                           TextColor="{StaticResource BrandMutedText}" />
+                </VerticalStackLayout>
+                <Button Grid.Column="2" Text="Profile" Command="{Binding OpenProfileCommand}"
+                        BackgroundColor="Transparent" TextColor="{StaticResource BrandLilac}"
+                        FontSize="14" FontAttributes="Bold" Padding="4,0" MinimumHeightRequest="44" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

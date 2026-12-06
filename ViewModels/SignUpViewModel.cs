@@ -65,9 +65,13 @@ namespace FitAgent.ViewModels
                 _userPassword = value;
                 SignUpMessageVisible = false;
                 OnPropertyChanged();
+                OnPropertyChanged(nameof(ShowPasswordError));
                 ((Command)SignUpCommand).ChangeCanExecute();
             }
         }
+
+        public bool ShowPasswordError => !string.IsNullOrEmpty(UserPassword)
+            && !AuthInput.IsPasswordValid(UserPassword);
 
         private bool _isEmailValid;
         public bool IsEmailValid

@@ -37,7 +37,17 @@ public partial class UserProfile : ContentPage
             BindingContext = null;
     }
 
-    // Native camera/gallery windows may hide the page without leaving registration.
+    protected override bool OnBackButtonPressed()
+    {
+        if (BindingContext is UserProfileViewModel viewModel && !_isChoosingPhoto)
+        {
+            viewModel.NavigateHomeCommand.Execute(null);
+            return true;
+        }
+        return base.OnBackButtonPressed();
+    }
+
+    // Native camera/gallery windows may hide the page without leaving the profile.
     private async void GetImage(object? sender, EventArgs e)
     {
         if (_isChoosingPhoto) return;

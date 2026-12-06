@@ -136,7 +136,7 @@ namespace FitAgent.ViewModels
                 }
 
                 UserSession.SignIn(user);
-                await Shell.Current.GoToAsync("//UserProfile");
+                await Shell.Current.GoToAsync("//HomePage");
             }
             finally
             {

@@ -84,9 +84,21 @@
                     </Border>
                     <Label
                         Text="{x:Static helper:AppMessages.PasswordGuidance}"
-                        TextColor="{StaticResource BrandMutedText}"
+                        IsVisible="{Binding ShowPasswordError}"
+                        TextColor="#FFB4AB"
                         FontSize="12"
                         Margin="4,-8,0,0" />
+                    <Label
+                        Text="{x:Static helper:AppMessages.PasswordGuidance}"
+                        TextColor="{StaticResource BrandMutedText}"
+                        FontSize="12"
+                        Margin="4,-8,0,0">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding ShowPasswordError}" Value="True">
+                                <Setter Property="IsVisible" Value="False" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
                     <Border
                         Style="{StaticResource AuthField}">
                         <Entry
@@ -105,7 +117,13 @@
                         Text="{x:Static helper:AppMessages.PhoneGuidance}"
                         TextColor="{StaticResource BrandMutedText}"
                         FontSize="12"
-                        Margin="4,-8,0,0" />
+                        Margin="4,-8,0,0">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding ShowPhoneError}" Value="True">
+                                <Setter Property="IsVisible" Value="False" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
                     <Border
                         WidthRequest="112"
                         HeightRequest="112"

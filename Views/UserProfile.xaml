@@ -17,6 +17,8 @@
             <Border Style="{StaticResource AuthCard}">
                 <VerticalStackLayout Spacing="14">
                     <Label Text="My Profile" Style="{StaticResource AuthHeading}" />
+                    <Button Text="Back to Home" Command="{Binding NavigateHomeCommand}"
+                            HorizontalOptions="Start" Style="{StaticResource BrandSecondaryButton}" />
                     <Border WidthRequest="112" HeightRequest="112"
                             HorizontalOptions="Center" Stroke="{StaticResource BrandPurple}"
                             StrokeThickness="2" BackgroundColor="#FAFAFA" Padding="4" Margin="0,6">

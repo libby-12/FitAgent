@@ -26,6 +26,12 @@
 
 
     <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate views:HomePage}"
+        Route="HomePage"
+        Shell.FlyoutItemIsVisible="False" />
+
+    <ShellContent
         Title="My Profile"
         ContentTemplate="{DataTemplate views:UserProfile}"
         Route="UserProfile"

@@ -30,10 +30,12 @@ public class UserProfileViewModel : ViewModelBase
         : ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(UserImageBase64)));
 
     public ICommand SignOutCommand { get; }
+    public ICommand NavigateHomeCommand { get; }
 
     public UserProfileViewModel(User user)
     {
         _user = user;
+        NavigateHomeCommand = new Command(async () => await Shell.Current.GoToAsync("//HomePage"));
         SignOutCommand = new Command(async () => await OnSignOutAsync(), () => !_isSigningOut);
     }
 

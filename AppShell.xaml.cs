@@ -10,8 +10,10 @@
 
         private void OnShellNavigating(object? sender, ShellNavigatingEventArgs e)
         {
-            if (e.Target.Location.OriginalString.Contains("UserProfile", StringComparison.Ordinal)
-                && Services.UserSession.CurrentUser == null && e.CanCancel)
+            var routeSegments = e.Target.Location.OriginalString.Split('?', '#')[0]
+                .Split('/', StringSplitOptions.RemoveEmptyEntries);
+            bool requiresSignIn = routeSegments.Any(segment => segment is "HomePage" or "UserProfile");
+            if (requiresSignIn && Services.UserSession.CurrentUser == null && e.CanCancel)
             {
                 e.Cancel();
             }
