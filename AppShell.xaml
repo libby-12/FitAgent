@@ -6,7 +6,8 @@
     xmlns:local="clr-namespace:FitAgent"
     xmlns:views="clr-namespace:FitAgent.Views"
     FlowDirection="LeftToRight"
-    Title="FitAgent">
+    Title="FitAgent"
+    FlyoutBehavior="Disabled">
 
     <ShellContent
         Title="Sign Up"
@@ -24,4 +25,9 @@
         Route="SignUpPic" />
 
 
+    <ShellContent
+        Title="My Profile"
+        ContentTemplate="{DataTemplate views:UserProfile}"
+        Route="UserProfile"
+        Shell.FlyoutItemIsVisible="False" />
 </Shell>

@@ -1,4 +1,4 @@
-using FitAgent.Helper;
+﻿using FitAgent.Helper;
 using FitAgent.Models;
 using System;
 using System.Collections.Generic;
@@ -39,7 +39,12 @@ namespace FitAgent.Services
 
         public bool isExist(string uEmail, string uPass)
         {
-            return _users.Any(u => AuthInput.EmailsMatch(u.UEmail, uEmail) && u.UPassword == uPass);
+            return FindUser(uEmail, uPass) != null;
+        }
+        // Return the matching user so the next page can display their own data.
+        public User? FindUser(string uEmail, string uPass)
+        {
+            return _users.FirstOrDefault(u => AuthInput.EmailsMatch(u.UEmail, uEmail) && u.UPassword == uPass);
         }
     }
 }

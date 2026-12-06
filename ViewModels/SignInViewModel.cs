@@ -1,4 +1,4 @@
-using FitAgent.Helper;
+﻿using FitAgent.Helper;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,6 +10,7 @@ namespace FitAgent.ViewModels
     public class SignInViewModel : ViewModelBase
     {
         private DBMockup _db;
+        private bool _isSigningIn;
 
         private string _userName;
         public string UserName
@@ -106,7 +107,7 @@ namespace FitAgent.ViewModels
 
             _db = new DBMockup();
 
-            SignInCommand = new Command(OnSignIn, CanSignIn);
+            SignInCommand = new Command(async () => await OnSignInAsync(), CanSignIn);
             TogglePasswordCommand = new Command(OnTogglePassword);
             NavigateToSignUpCommand = new Command(OnNavigateToSignUp);
         }
@@ -114,25 +115,33 @@ namespace FitAgent.ViewModels
 
         private bool CanSignIn()
         {
-            return !string.IsNullOrWhiteSpace(UserName) && !string.IsNullOrWhiteSpace(UserPassword);
+            return !_isSigningIn && !string.IsNullOrWhiteSpace(UserName) && !string.IsNullOrWhiteSpace(UserPassword);
         }
 
-        private void OnSignIn()
+        private async Task OnSignInAsync()
         {
             if (!CanSignIn()) return;
-            UserName = AuthInput.NormalizeEmail(UserName);
-            SignInMessageVisible = true;
+            _isSigningIn = true;
+            ((Command)SignInCommand).ChangeCanExecute();
+            try
+            {
+                UserName = AuthInput.NormalizeEmail(UserName);
+                var user = _db.FindUser(UserName, UserPassword);
+                if (user == null)
+                {
+                    LoginMessage = AppMessages.SignInError;
+                    SignInMessageColor = Colors.OrangeRed;
+                    SignInMessageVisible = true;
+                    return;
+                }
 
-            // The data service checks credentials; the view model updates the screen.
-            if (_db.isExist(UserName, UserPassword))
-            {
-                LoginMessage = AppMessages.SignInSuccess;
-                SignInMessageColor = Colors.LightGreen;
+                UserSession.SignIn(user);
+                await Shell.Current.GoToAsync("//UserProfile");
             }
-            else
+            finally
             {
-                LoginMessage = AppMessages.SignInError;
-                SignInMessageColor = Colors.OrangeRed;
+                _isSigningIn = false;
+                ((Command)SignInCommand).ChangeCanExecute();
             }
         }
 
