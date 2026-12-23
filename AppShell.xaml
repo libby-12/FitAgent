@@ -1,39 +1,25 @@
-﻿<?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="FitAgent.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:FitAgent"
-    xmlns:views="clr-namespace:FitAgent.Views"
-    FlowDirection="LeftToRight"
-    Title="FitAgent"
-    FlyoutBehavior="Disabled">
-
-    <ShellContent
-        Title="Sign Up"
-        ContentTemplate="{DataTemplate views:SignUp}"
-        Route="SignUp" />
-
-    <ShellContent
-        Title="Sign In"
-        ContentTemplate="{DataTemplate views:SignIn}"
-        Route="SignIn" />
-
-    <ShellContent
-        Title="SignUpPic"
-        ContentTemplate="{DataTemplate views:SignUpPic}"
-        Route="SignUpPic" />
-
-
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate views:HomePage}"
-        Route="HomePage"
-        Shell.FlyoutItemIsVisible="False" />
-
-    <ShellContent
-        Title="My Profile"
-        ContentTemplate="{DataTemplate views:UserProfile}"
-        Route="UserProfile"
-        Shell.FlyoutItemIsVisible="False" />
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:FitAgent.Views"
+       x:Class="FitAgent.AppShell"
+       Title="FitAgent" FlowDirection="LeftToRight" FlyoutBehavior="Disabled"
+       Shell.TabBarBackgroundColor="{StaticResource BrandSurface}"
+       Shell.TabBarForegroundColor="{StaticResource BrandLilac}"
+       Shell.TabBarTitleColor="{StaticResource BrandLilac}"
+       Shell.TabBarUnselectedColor="{StaticResource BrandMutedText}">
+    <TabBar Route="Main">
+        <Tab Title="Home" Icon="nav_home.png" Route="HomeTab">
+            <ShellContent Title="Home" Route="HomePage"
+                          ContentTemplate="{DataTemplate views:HomePage}" />
+        </Tab>
+        <Tab Title="History" Icon="nav_history.png" Route="HistoryTab">
+            <ShellContent Title="History" Route="HistoryPage"
+                          ContentTemplate="{DataTemplate views:HistoryPage}" />
+        </Tab>
+        <Tab Title="Profile" Icon="nav_profile.png" Route="ProfileTab">
+            <ShellContent Title="My Profile" Route="UserProfile"
+                          ContentTemplate="{DataTemplate views:UserProfile}" />
+        </Tab>
+    </TabBar>
 </Shell>

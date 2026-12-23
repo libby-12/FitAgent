@@ -6,7 +6,7 @@
     xmlns:viewModels="clr-namespace:FitAgent.ViewModels"
     x:DataType="viewModels:SignUpViewModel"
     x:Class="FitAgent.Views.SignUp"
-    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False"
     Title=""
     xmlns:views="clr-namespace:FitAgent.Views"
     FlowDirection="LeftToRight"

@@ -107,7 +107,7 @@ namespace FitAgent.ViewModels
 
             _db = new DBMockup();
 
-            SignInCommand = new Command(async () => await OnSignInAsync(), CanSignIn);
+            SignInCommand = new Command(OnSignIn, CanSignIn);
             TogglePasswordCommand = new Command(OnTogglePassword);
             NavigateToSignUpCommand = new Command(OnNavigateToSignUp);
         }
@@ -118,7 +118,7 @@ namespace FitAgent.ViewModels
             return !_isSigningIn && !string.IsNullOrWhiteSpace(UserName) && !string.IsNullOrWhiteSpace(UserPassword);
         }
 
-        private async Task OnSignInAsync()
+        private void OnSignIn()
         {
             if (!CanSignIn()) return;
             _isSigningIn = true;
@@ -135,8 +135,7 @@ namespace FitAgent.ViewModels
                     return;
                 }
 
-                UserSession.SignIn(user);
-                await Shell.Current.GoToAsync("//HomePage");
+                AppNavigation.EnterMainArea(user);
             }
             finally
             {
@@ -163,7 +162,7 @@ namespace FitAgent.ViewModels
 
         private async void OnNavigateToSignUp()
         {
-            await Shell.Current.GoToAsync("//SignUp");
+            await AppNavigation.OpenSignUpAsync();
         }
     }
 }

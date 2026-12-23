@@ -10,14 +10,14 @@ public partial class HomePage : ContentPage
         InitializeComponent();
     }
 
-    protected override async void OnAppearing()
+    protected override void OnAppearing()
     {
         base.OnAppearing();
         var user = UserSession.CurrentUser;
         if (user == null)
         {
             BindingContext = null;
-            await Shell.Current.GoToAsync("//SignIn");
+            AppNavigation.SignOut();
             return;
         }
 

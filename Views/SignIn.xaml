@@ -1,11 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:viewModels="clr-namespace:FitAgent.ViewModels"
     x:DataType="viewModels:SignInViewModel"
     x:Class="FitAgent.Views.SignIn"
-    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False"
     Title=""
     xmlns:views="clr-namespace:FitAgent.Views"
     FlowDirection="LeftToRight"

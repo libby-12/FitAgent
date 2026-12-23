@@ -21,7 +21,7 @@ public class HomeViewModel : ViewModelBase
     public HomeViewModel(User user)
     {
         _user = user;
-        SignOutCommand = new Command(async () => await SignOutAsync(), () => !_isNavigating);
+        SignOutCommand = new Command(SignOut, () => !_isNavigating);
         OpenProfileCommand = new Command(async () => await OpenProfileAsync(), () => !_isNavigating);
     }
 
@@ -32,7 +32,8 @@ public class HomeViewModel : ViewModelBase
         RefreshNavigationCommands();
         try
         {
-            await Shell.Current.GoToAsync("//UserProfile");
+            var parameters = new Dictionary<string, object> { ["user"] = _user };
+            await Shell.Current.GoToAsync(AppNavigation.ProfileRoute, parameters);
         }
         finally
         {
@@ -41,15 +42,14 @@ public class HomeViewModel : ViewModelBase
         }
     }
 
-    private async Task SignOutAsync()
+    private void SignOut()
     {
         if (_isNavigating) return;
         _isNavigating = true;
         RefreshNavigationCommands();
         try
         {
-            UserSession.SignOut();
-            await Shell.Current.GoToAsync("//SignIn");
+            AppNavigation.SignOut();
         }
         finally
         {

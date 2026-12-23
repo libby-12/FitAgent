@@ -1,4 +1,4 @@
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 
 namespace FitAgent
 {
@@ -11,7 +11,7 @@ namespace FitAgent
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            return new Window(Services.AppNavigation.CreateSignInArea()) { Title = "FitAgent" };
         }
     }
 }

@@ -239,7 +239,7 @@ namespace FitAgent.ViewModels
 
         private async void OnNavigateToSignIn()
         {
-            await Shell.Current.GoToAsync("//SignIn");
+            await AppNavigation.ReturnToSignInAsync();
         }
     }
 }

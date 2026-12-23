@@ -35,19 +35,18 @@ public class UserProfileViewModel : ViewModelBase
     public UserProfileViewModel(User user)
     {
         _user = user;
-        NavigateHomeCommand = new Command(async () => await Shell.Current.GoToAsync("//HomePage"));
-        SignOutCommand = new Command(async () => await OnSignOutAsync(), () => !_isSigningOut);
+        NavigateHomeCommand = new Command(async () => await Shell.Current.GoToAsync(AppNavigation.HomeRoute));
+        SignOutCommand = new Command(OnSignOut, () => !_isSigningOut);
     }
 
-    private async Task OnSignOutAsync()
+    private void OnSignOut()
     {
         if (_isSigningOut) return;
         _isSigningOut = true;
         ((Command)SignOutCommand).ChangeCanExecute();
         try
         {
-            UserSession.SignOut();
-            await Shell.Current.GoToAsync("//SignIn");
+            AppNavigation.SignOut();
         }
         finally
         {

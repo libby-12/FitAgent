@@ -1,28 +1,39 @@
-﻿using FitAgent.Services;
+﻿using FitAgent.Models;
+using FitAgent.Services;
 using FitAgent.ViewModels;
 using CommunityToolkit.Maui.Alerts;
 using CommunityToolkit.Maui.Core;
 
 namespace FitAgent.Views;
 
-public partial class UserProfile : ContentPage
+public partial class UserProfile : ContentPage, IQueryAttributable
 {
     private bool _isChoosingPhoto;
+    private User? _receivedUser;
+
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        // A supplied user must belong to the current signed-in session.
+        _receivedUser = query.TryGetValue("user", out var value)
+            && value is User user && ReferenceEquals(user, UserSession.CurrentUser)
+            ? user : null;
+        query.Remove("user");
+    }
 
     public UserProfile()
     {
         InitializeComponent();
     }
 
-    protected override async void OnAppearing()
+    protected override void OnAppearing()
     {
         base.OnAppearing();
         if (_isChoosingPhoto) return;
-        var user = UserSession.CurrentUser;
-        if (user == null)
+        var user = _receivedUser ?? UserSession.CurrentUser;
+        if (user == null || !ReferenceEquals(user, UserSession.CurrentUser))
         {
             BindingContext = null;
-            await Shell.Current.GoToAsync("//SignIn");
+            AppNavigation.SignOut();
             return;
         }
 
@@ -34,7 +45,10 @@ public partial class UserProfile : ContentPage
     {
         base.OnDisappearing();
         if (!_isChoosingPhoto)
+        {
             BindingContext = null;
+            _receivedUser = null;
+        }
     }
 
     protected override bool OnBackButtonPressed()
@@ -66,15 +80,24 @@ public partial class UserProfile : ContentPage
 
     private async Task GetImageCoreAsync()
     {
+        if (BindingContext is not UserProfileViewModel viewModel)
+            return;
+
         string? action = await DisplayActionSheetAsync(
             "Profile Photo",
             "Cancel",
-            null,
+            string.IsNullOrEmpty(viewModel.UserImageBase64) ? null : "Remove Photo",
             "Take Photo",
             "Choose from Gallery");
 
         if (action is null or "Cancel")
             return;
+
+        if (action == "Remove Photo")
+        {
+            viewModel.UserImageBase64 = null;
+            return;
+        }
 
         // Get permission before performing the action, as in the lesson.
         var hasPermission = await RequestCameraPermissionAsync();
