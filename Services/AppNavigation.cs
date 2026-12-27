@@ -12,20 +12,6 @@ public static class AppNavigation
 
     public static NavigationPage CreateSignInArea() => new(new SignIn());
 
-    public static async Task OpenSignUpAsync()
-    {
-        if (AppWindow.Page is NavigationPage navigationPage
-            && navigationPage.CurrentPage is SignIn)
-            await navigationPage.Navigation.PushAsync(new SignUp());
-    }
-
-    public static async Task ReturnToSignInAsync()
-    {
-        if (AppWindow.Page is NavigationPage navigationPage
-            && navigationPage.CurrentPage is SignUp)
-            await navigationPage.Navigation.PopAsync();
-    }
-
     public static void EnterMainArea(User user)
     {
         UserSession.SignIn(user);

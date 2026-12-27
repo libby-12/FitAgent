@@ -4,12 +4,14 @@ using System.Collections.Generic;
 using System.Text;
 using System.Windows.Input;
 using FitAgent.Services;
+using FitAgent.Views;
 
 namespace FitAgent.ViewModels
 {
     public class SignInViewModel : ViewModelBase
     {
         private DBMockup _db;
+        private readonly INavigation _navigation;
         private bool _isSigningIn;
 
         private string _userName;
@@ -98,8 +100,9 @@ namespace FitAgent.ViewModels
         public ICommand SignInCommand { get; }
         public ICommand TogglePasswordCommand { get; }
 
-        public SignInViewModel()
+        public SignInViewModel(INavigation navigation)
         {
+            _navigation = navigation;
             _userName = string.Empty;
             _password = string.Empty;
             _loginMessage = string.Empty;
@@ -155,7 +158,7 @@ namespace FitAgent.ViewModels
             EntryAsPassword = !EntryAsPassword;
         }
 
-        // Shell can reuse the page, so clear the form when leaving.
+        // Clear the form when leaving the page.
         public void ResetForm()
         {
             UserName = string.Empty;
@@ -168,7 +171,8 @@ namespace FitAgent.ViewModels
 
         private async void OnNavigateToSignUp()
         {
-            await AppNavigation.OpenSignUpAsync();
+            if (_navigation.NavigationStack.LastOrDefault() is SignIn)
+                await _navigation.PushAsync(new SignUp());
         }
     }
 }

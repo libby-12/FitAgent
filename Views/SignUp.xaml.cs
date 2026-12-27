@@ -11,7 +11,7 @@ public partial class SignUp : ContentPage
     public SignUp()
     {
         InitializeComponent();
-        var viewModel = new SignUpViewModel();
+        var viewModel = new SignUpViewModel(this.Navigation);
 
         // Forward the Toolkit validation result to the ViewModel.
         EmailValidator.SetBinding(

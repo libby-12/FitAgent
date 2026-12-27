@@ -1,6 +1,7 @@
 ﻿using FitAgent.Helper;
 using FitAgent.Models;
 using FitAgent.Services;
+using FitAgent.Views;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -11,6 +12,7 @@ namespace FitAgent.ViewModels
     public class SignUpViewModel : ViewModelBase
     {
         private DBMockup _db;
+        private readonly INavigation _navigation;
 
         private string _firstName = string.Empty;
         public string FirstName
@@ -169,8 +171,9 @@ namespace FitAgent.ViewModels
         public ICommand SignUpCommand { get; }
         public ICommand TogglePasswordCommand { get; }
 
-        public SignUpViewModel()
+        public SignUpViewModel(INavigation navigation)
         {
+            _navigation = navigation;
             _db = new DBMockup();
             SignUpCommand = new Command(OnSignUp, CanSignUp);
             TogglePasswordCommand = new Command(OnTogglePassword);
@@ -231,7 +234,7 @@ namespace FitAgent.ViewModels
             EntryAsPassword = !EntryAsPassword;
         }
 
-        // Shell can reuse the page, so clear the form when leaving.
+        // Clear the form when leaving the page.
         public void ResetForm()
         {
             UserImageBase64 = null;
@@ -248,7 +251,8 @@ namespace FitAgent.ViewModels
 
         private async void OnNavigateToSignIn()
         {
-            await AppNavigation.ReturnToSignInAsync();
+            if (_navigation.NavigationStack.LastOrDefault() is SignUp)
+                await _navigation.PopAsync();
         }
     }
 }
