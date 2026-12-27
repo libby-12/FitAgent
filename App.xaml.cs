@@ -4,6 +4,18 @@ namespace FitAgent
 {
     public partial class App : Application
     {
+        public bool IsDebugMode
+        {
+            get
+            {
+#if DEBUG
+                return true;
+#else
+                return false;
+#endif
+            }
+        }
+
         public App()
         {
             InitializeComponent();

@@ -175,6 +175,15 @@ namespace FitAgent.ViewModels
             SignUpCommand = new Command(OnSignUp, CanSignUp);
             TogglePasswordCommand = new Command(OnTogglePassword);
             NavigateToSignInCommand = new Command(OnNavigateToSignIn);
+
+            if ((App.Current as App)!.IsDebugMode)
+            {
+                FirstName = "Libby";
+                LastName = "Segev";
+                UserName = "hello@com.gmail";
+                UserPassword = "123456";
+                Phone = "0546104227";
+            }
         }
 
         private bool CanSignUp()
