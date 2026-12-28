@@ -7,10 +7,7 @@
        x:Class="FitAgent.AppShell"
        Title="FitAgent" FlowDirection="LeftToRight" FlyoutBehavior="Disabled"
        Shell.BackgroundColor="{StaticResource BrandSurface}"
-       Shell.TabBarBackgroundColor="{StaticResource BrandSurface}"
-       Shell.TabBarForegroundColor="{StaticResource BrandLilac}"
-       Shell.TabBarTitleColor="{StaticResource BrandLilac}"
-       Shell.TabBarUnselectedColor="{StaticResource BrandMutedText}">
+       Shell.TabBarIsVisible="False">
     <Shell.Resources>
         <Style x:Key="MenuButton" TargetType="Button">
             <Setter Property="FontFamily" Value="MaterialIcons" />
@@ -23,19 +20,22 @@
         </Style>
     </Shell.Resources>
     <Shell.TitleView>
-        <Grid x:Name="MainMenu" ColumnDefinitions="Auto,Auto,Auto,*,Auto"
+        <Grid x:Name="MainMenu" ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto"
               HeightRequest="48" VerticalOptions="Center" Margin="0,0,12,0">
             <Button Style="{StaticResource MenuButton}" Text="{Binding HomeIcon}"
                     Command="{Binding NavigateToHomePageCommand}" SemanticProperties.Description="Home" />
-            <Button Grid.Column="1" Style="{StaticResource MenuButton}" Text="{Binding AccountIcon}"
+            <Button Grid.Column="1" Style="{StaticResource MenuButton}" Text="{Binding HistoryIcon}"
+                    Command="{Binding NavigateToHistoryPageCommand}" SemanticProperties.Description="History" />
+            <Button Grid.Column="2" Style="{StaticResource MenuButton}" Text="{Binding AccountIcon}"
                     Command="{Binding NavigateToAccountPageCommand}" SemanticProperties.Description="Profile" />
-            <Button Grid.Column="2" Style="{StaticResource MenuButton}" Text="{Binding AdminIcon}"
+            <Button Grid.Column="3" Style="{StaticResource MenuButton}" Text="{Binding AdminIcon}"
                     Command="{Binding NavigateToAdminPageCommand}" SemanticProperties.Description="Admin"
                     IsVisible="{Binding IsAdmin}" />
-            <Button Grid.Column="4" Style="{StaticResource MenuButton}" Text="{Binding ExitIcon}"
+            <Button Grid.Column="5" Style="{StaticResource MenuButton}" Text="{Binding ExitIcon}"
                     Command="{Binding LogoutCommand}" SemanticProperties.Description="Sign out" />
         </Grid>
     </Shell.TitleView>
+    <!-- Keep the tab routes for navigation from the shared top menu. -->
     <TabBar Route="Main">
         <Tab Title="Home" Icon="nav_home.png" Route="HomeTab">
             <ShellContent Title="Home" Route="HomePage"

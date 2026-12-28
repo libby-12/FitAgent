@@ -10,11 +10,13 @@ public class AppShellViewModel : ViewModelBase
 
     public bool IsAdmin => UserSession.CurrentUser?.IsAdmin == true;
     public string HomeIcon => FontHelper.HOME_ICON;
+    public string HistoryIcon => FontHelper.HISTORY_ICON;
     public string AccountIcon => FontHelper.ACCOUNT_ICON;
     public string AdminIcon => FontHelper.ADMIN_ICON;
     public string ExitIcon => FontHelper.LOGOUT_ICON;
 
     public ICommand NavigateToHomePageCommand { get; }
+    public ICommand NavigateToHistoryPageCommand { get; }
     public ICommand NavigateToAccountPageCommand { get; }
     public ICommand NavigateToAdminPageCommand { get; }
     public ICommand LogoutCommand { get; }
@@ -22,6 +24,7 @@ public class AppShellViewModel : ViewModelBase
     public AppShellViewModel()
     {
         NavigateToHomePageCommand = new Command(async () => await NavigateAsync(AppNavigation.HomeRoute));
+        NavigateToHistoryPageCommand = new Command(async () => await NavigateAsync(AppNavigation.HistoryRoute));
         NavigateToAccountPageCommand = new Command(async () => await NavigateAsync(AppNavigation.ProfileRoute));
         NavigateToAdminPageCommand = new Command(async () =>
         {

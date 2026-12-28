@@ -6,6 +6,7 @@ namespace FitAgent.Services;
 public static class AppNavigation
 {
     public const string HomeRoute = "//Main/HomeTab/HomePage";
+    public const string HistoryRoute = "//Main/HistoryTab/HistoryPage";
     public const string ProfileRoute = "//Main/ProfileTab/UserProfile";
 
     public const string AdminRoute = "//Main/AdminTab/AdminPage";
