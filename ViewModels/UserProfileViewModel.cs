@@ -7,7 +7,6 @@ namespace FitAgent.ViewModels;
 public class UserProfileViewModel : ViewModelBase
 {
     private readonly User _user;
-    private bool _isSigningOut;
 
     public string FullName => $"{_user.FirstName} {_user.LastName}".Trim();
     public string Email => _user.UEmail;
@@ -29,29 +28,11 @@ public class UserProfileViewModel : ViewModelBase
         ? ImageSource.FromFile("userprofilepic.png")
         : ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(UserImageBase64)));
 
-    public ICommand SignOutCommand { get; }
     public ICommand NavigateHomeCommand { get; }
 
     public UserProfileViewModel(User user)
     {
         _user = user;
         NavigateHomeCommand = new Command(async () => await Shell.Current.GoToAsync(AppNavigation.HomeRoute));
-        SignOutCommand = new Command(OnSignOut, () => !_isSigningOut);
-    }
-
-    private void OnSignOut()
-    {
-        if (_isSigningOut) return;
-        _isSigningOut = true;
-        ((Command)SignOutCommand).ChangeCanExecute();
-        try
-        {
-            AppNavigation.SignOut();
-        }
-        finally
-        {
-            _isSigningOut = false;
-            ((Command)SignOutCommand).ChangeCanExecute();
-        }
     }
 }

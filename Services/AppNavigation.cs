@@ -8,6 +8,8 @@ public static class AppNavigation
     public const string HomeRoute = "//Main/HomeTab/HomePage";
     public const string ProfileRoute = "//Main/ProfileTab/UserProfile";
 
+    public const string AdminRoute = "//Main/AdminTab/AdminPage";
+
     private static Window AppWindow => Application.Current!.Windows[0];
 
     public static NavigationPage CreateSignInArea() => new(new SignIn());

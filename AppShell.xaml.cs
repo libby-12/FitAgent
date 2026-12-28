@@ -9,6 +9,7 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
         BindingContext = new AppShellViewModel();
+        MainMenu.BindingContext = BindingContext;
         Navigating += OnShellNavigating;
     }
 

@@ -5,7 +5,7 @@
              xmlns:views="clr-namespace:FitAgent.Views"
              x:Class="FitAgent.Views.UserProfile"
              x:DataType="viewModels:UserProfileViewModel"
-             Shell.NavBarIsVisible="False"
+             Shell.NavBarIsVisible="True"
              Title="My Profile"
              FlowDirection="LeftToRight"
              Background="{StaticResource BrandPageBackground}">
@@ -39,7 +39,6 @@
                     <BoxView HeightRequest="1" Color="{StaticResource BrandOutline}" />
                     <Label Text="Phone number" TextColor="{StaticResource BrandMutedText}" FontSize="13" />
                     <Label Text="{Binding Phone}" TextColor="{StaticResource BrandText}" FontSize="16" />
-                    <Button Text="Sign out" Command="{Binding SignOutCommand}" Style="{StaticResource AuthButton}" />
                 </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>

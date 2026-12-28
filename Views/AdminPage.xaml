@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:views="clr-namespace:FitAgent.Views"
              x:Class="FitAgent.Views.AdminPage"
-             Title="Admin" Shell.NavBarIsVisible="False"
+             Title="Admin" Shell.NavBarIsVisible="True"
              FlowDirection="LeftToRight" Background="{StaticResource BrandPageBackground}">
     <ScrollView x:Name="AdminContent" IsVisible="False">
         <VerticalStackLayout Padding="24,36,24,32" Spacing="28" MaximumWidthRequest="460"

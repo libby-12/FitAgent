@@ -16,12 +16,10 @@ public class HomeViewModel : ViewModelBase
         : ImageSource.FromStream(() => new MemoryStream(Convert.FromBase64String(_user.UserImageBase64)));
 
     public ICommand OpenProfileCommand { get; }
-    public ICommand SignOutCommand { get; }
 
     public HomeViewModel(User user)
     {
         _user = user;
-        SignOutCommand = new Command(SignOut, () => !_isNavigating);
         OpenProfileCommand = new Command(async () => await OpenProfileAsync(), () => !_isNavigating);
     }
 
@@ -29,7 +27,7 @@ public class HomeViewModel : ViewModelBase
     {
         if (_isNavigating) return;
         _isNavigating = true;
-        RefreshNavigationCommands();
+        ((Command)OpenProfileCommand).ChangeCanExecute();
         try
         {
             var parameters = new Dictionary<string, object> { ["user"] = _user };
@@ -38,30 +36,7 @@ public class HomeViewModel : ViewModelBase
         finally
         {
             _isNavigating = false;
-            RefreshNavigationCommands();
+            ((Command)OpenProfileCommand).ChangeCanExecute();
         }
-    }
-
-    private void SignOut()
-    {
-        if (_isNavigating) return;
-        _isNavigating = true;
-        RefreshNavigationCommands();
-        try
-        {
-            AppNavigation.SignOut();
-        }
-        finally
-        {
-            _isNavigating = false;
-            RefreshNavigationCommands();
-        }
-    }
-
-    // Do not start sign-out and profile navigation at the same time.
-    private void RefreshNavigationCommands()
-    {
-        ((Command)OpenProfileCommand).ChangeCanExecute();
-        ((Command)SignOutCommand).ChangeCanExecute();
     }
 }

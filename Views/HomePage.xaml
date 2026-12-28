@@ -5,7 +5,7 @@
              xmlns:views="clr-namespace:FitAgent.Views"
              x:Class="FitAgent.Views.HomePage"
              x:DataType="viewModels:HomeViewModel"
-             Title="Home" Shell.NavBarIsVisible="False"
+             Title="Home" Shell.NavBarIsVisible="True"
              FlowDirection="LeftToRight" Background="{StaticResource BrandPageBackground}">
         <ScrollView>
             <VerticalStackLayout Padding="24,36,24,24" Spacing="28"
@@ -52,8 +52,6 @@
                     <Label Text="Coming soon" FontSize="12" HorizontalTextAlignment="Center"
                            TextColor="{StaticResource BrandMutedText}" />
                 </VerticalStackLayout>
-                <Button Text="Sign out" Command="{Binding SignOutCommand}"
-                        Style="{StaticResource BrandSecondaryButton}" />
             </VerticalStackLayout>
         </ScrollView>
 
