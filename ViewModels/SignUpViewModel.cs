@@ -203,12 +203,12 @@ namespace FitAgent.ViewModels
         {
             if (!CanSignUp()) return;
             UserName = AuthInput.NormalizeEmail(UserName);
-            SignUpMessageVisible = true;
 
             if (_db.EmailExists(UserName))
             {
                 SignUpMessage = AppMessages.EmailAlreadyExists;
-                SignUpMessageColor = Colors.OrangeRed; 
+                SignUpMessageColor = Colors.OrangeRed;
+                SignUpMessageVisible = true;
             }
             else
             {
@@ -222,10 +222,8 @@ namespace FitAgent.ViewModels
                     UserImageBase64 = UserImageBase64
                 };
 
-                _db.AddUser(newUser); 
-
-                SignUpMessage = AppMessages.SignUpSuccess;
-                SignUpMessageColor = Colors.LightGreen; 
+                _db.AddUser(newUser);
+                AppNavigation.EnterMainArea(newUser);
             }
         }
 

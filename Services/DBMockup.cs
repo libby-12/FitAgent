@@ -10,7 +10,7 @@ namespace FitAgent.Services
     {
         private static List<User> _users = new List<User>()
         {
-            new User { FirstName = "Tomer", LastName = "Marty", UEmail = "admin@mail.com", UPassword = "admin", Phone = "050-1111111" },
+            new User { FirstName = "Tomer", LastName = "Marty", UEmail = "admin@mail.com", UPassword = "admin", Phone = "050-1111111", IsAdmin = true },
             new User { FirstName = "Amir", LastName = "Mayo", UEmail = "user1@mail.com", UPassword = "pass1", Phone = "050-2222222" },
             new User { FirstName = "Galit", LastName = "Nuvy", UEmail = "user2@mail.com", UPassword = "pass2", Phone = "050-3333333" }
         };

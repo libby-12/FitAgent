@@ -2,6 +2,8 @@
 <Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
        xmlns:views="clr-namespace:FitAgent.Views"
+       xmlns:viewModels="clr-namespace:FitAgent.ViewModels"
+       x:DataType="viewModels:AppShellViewModel"
        x:Class="FitAgent.AppShell"
        Title="FitAgent" FlowDirection="LeftToRight" FlyoutBehavior="Disabled"
        Shell.TabBarBackgroundColor="{StaticResource BrandSurface}"
@@ -20,6 +22,10 @@
         <Tab Title="Profile" Icon="nav_profile.png" Route="ProfileTab">
             <ShellContent Title="My Profile" Route="UserProfile"
                           ContentTemplate="{DataTemplate views:UserProfile}" />
+        </Tab>
+        <Tab Title="Admin" Icon="nav_admin.png" Route="AdminTab" IsVisible="{Binding IsAdmin}">
+            <ShellContent Title="Admin" Route="AdminPage"
+                          ContentTemplate="{DataTemplate views:AdminPage}" />
         </Tab>
     </TabBar>
 </Shell>
