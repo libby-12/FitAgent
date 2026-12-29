@@ -29,17 +29,52 @@ public class TrainingProfileViewModel : ViewModelBase
     private bool _finished;
     private readonly Action<TrainingProfile> _complete;
 
+    private readonly INavigation _navigation;
+    public bool IsRegistration { get; } = true;
+    public bool IsEditing => !IsRegistration;
+    public string SaveText => IsRegistration ? "Save & Continue" : "Save";
+    public string BackText => IsRegistration ? "Back" : "Cancel";
+
+    // Edit a separate draft so cancelling never changes the saved profile.
+    public TrainingProfileViewModel(INavigation navigation, User user)
+        : this(navigation, profile => user.TrainingProfile = profile)
+    {
+        IsRegistration = false;
+        var saved = user.TrainingProfile;
+        if (saved == null) return;
+
+        Age = saved.Age.ToString(CultureInfo.InvariantCulture);
+        Experience = saved.Experience;
+        MainGoal = saved.MainGoal;
+        Weight = saved.WeightKg?.ToString(CultureInfo.InvariantCulture) ?? "";
+        Details = saved.OtherDetails ?? "";
+        foreach (var option in Options)
+            option.IsChecked = option.Name == "None"
+                ? saved.Limitations.Length == 0
+                : saved.Limitations.Contains(option.Name);
+    }
+
     public Command SaveCommand { get; }
     public Command BackCommand { get; }
 
     public TrainingProfileViewModel(INavigation navigation, Action<TrainingProfile> complete)
     {
+        _navigation = navigation;
         _complete = complete;
         SaveCommand = new Command(Save, CanSave);
         BackCommand = new Command(async () =>
         {
-            if (navigation.NavigationStack.LastOrDefault() is TrainingProfilePage)
-                await navigation.PopAsync();
+            if (_finished) return;
+            if (IsRegistration)
+            {
+                if (navigation.NavigationStack.LastOrDefault() is TrainingProfilePage)
+                    await navigation.PopAsync();
+                return;
+            }
+
+            _finished = true;
+            SaveCommand.ChangeCanExecute();
+            await navigation.PopModalAsync();
         });
 
         foreach (var option in Options)
@@ -117,7 +152,7 @@ public class TrainingProfileViewModel : ViewModelBase
         && MainGoal != null && Goals.Contains(MainGoal)
         && Options.Any(o => o.IsChecked) && !ShowDetailsError;
 
-    private void Save()
+    private async void Save()
     {
         if (!CanSave()) return;
         _finished = true;
@@ -132,6 +167,8 @@ public class TrainingProfileViewModel : ViewModelBase
             OtherDetails = HasOther ? Details.Trim() : null,
             WeightKg = Weight.Length == 0 ? null : decimal.Parse(NormalizedWeight, CultureInfo.InvariantCulture)
         });
+        if (!IsRegistration)
+            await _navigation.PopModalAsync();
     }
 }
 

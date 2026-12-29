@@ -38,7 +38,7 @@ public partial class UserProfile : ContentPage, IQueryAttributable
         }
 
         // Shell reuses pages; load the currently signed-in user on each visit.
-        BindingContext = new UserProfileViewModel(user);
+        BindingContext = new UserProfileViewModel(user, Navigation);
     }
 
     protected override void OnDisappearing()

@@ -27,20 +27,23 @@
             <Border Style="{StaticResource AuthCard}">
                 <VerticalStackLayout Spacing="14">
                     <Label Text="Training Profile" Style="{StaticResource AuthHeading}" />
-                    <Label Text="Step 2 of 2 · Personalize your workouts"
+                    <Label IsVisible="{Binding IsRegistration}" Text="Step 2 of 2 · Personalize your workouts"
                            FontSize="13" TextColor="{StaticResource BrandLilac}" />
-                    <ProgressBar Progress="1" ProgressColor="{StaticResource BrandPurple}"
+                    <ProgressBar IsVisible="{Binding IsRegistration}" Progress="1" ProgressColor="{StaticResource BrandPurple}"
                                  BackgroundColor="{StaticResource BrandOutline}" />
+                    <Label Text="Age" IsVisible="{Binding IsEditing}" TextColor="{StaticResource BrandLilac}" Margin="0,0,0,-8" />
                     <Border Style="{StaticResource AuthField}">
                         <Entry Placeholder="Age" Keyboard="Numeric" Text="{Binding Age}"
                                Style="{StaticResource AuthEntry}" />
                     </Border>
                     <Label Text="Enter an age between 14 and 100." Style="{StaticResource ProfileError}"
                            IsVisible="{Binding ShowAgeError}" />
+                    <Label Text="Experience" IsVisible="{Binding IsEditing}" TextColor="{StaticResource BrandLilac}" Margin="0,0,0,-8" />
                     <Border Style="{StaticResource AuthField}">
                         <Picker Title="Experience" Style="{StaticResource ProfilePicker}"
                                 ItemsSource="{Binding Experiences}" SelectedItem="{Binding Experience, Mode=TwoWay}" />
                     </Border>
+                    <Label Text="Main Goal" IsVisible="{Binding IsEditing}" TextColor="{StaticResource BrandLilac}" Margin="0,0,0,-8" />
                     <Border Style="{StaticResource AuthField}">
                         <Picker Title="Main Goal" Style="{StaticResource ProfilePicker}"
                                 ItemsSource="{Binding Goals}" SelectedItem="{Binding MainGoal, Mode=TwoWay}" />
@@ -74,14 +77,15 @@
                             </Label.Triggers>
                         </Label>
                     </VerticalStackLayout>
+                    <Label Text="Weight (kg) · optional" IsVisible="{Binding IsEditing}" TextColor="{StaticResource BrandLilac}" Margin="0,0,0,-8" />
                     <Border Style="{StaticResource AuthField}">
                         <Entry Placeholder="Weight (kg) · optional" Text="{Binding Weight}"
                                Keyboard="Numeric" Style="{StaticResource AuthEntry}" />
                     </Border>
                     <Label Text="Enter a valid weight in kg." Style="{StaticResource ProfileError}"
                            IsVisible="{Binding ShowWeightError}" />
-                    <Button Text="Save &amp; Continue" Command="{Binding SaveCommand}" Style="{StaticResource AuthButton}" />
-                    <Button Text="Back" Command="{Binding BackCommand}" Style="{StaticResource BrandSecondaryButton}" />
+                    <Button Text="{Binding SaveText}" Command="{Binding SaveCommand}" Style="{StaticResource AuthButton}" />
+                    <Button Text="{Binding BackText}" Command="{Binding BackCommand}" Style="{StaticResource BrandSecondaryButton}" />
                 </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>
