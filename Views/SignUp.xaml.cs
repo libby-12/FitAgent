@@ -22,16 +22,6 @@ public partial class SignUp : ContentPage
         BindingContext = viewModel;
     }
 
-    protected override void OnDisappearing()
-    {
-        base.OnDisappearing();
-
-        // The page forwards its lifecycle event; the view model owns the reset.
-        if (!_isChoosingPhoto && BindingContext is SignUpViewModel viewModel)
-            viewModel.ResetForm();
-    }
-
-    // Native camera/gallery windows may hide the page without leaving registration.
     private async void GetImage(object? sender, EventArgs e)
     {
         if (_isChoosingPhoto) return;

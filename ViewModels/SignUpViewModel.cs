@@ -11,7 +11,9 @@ namespace FitAgent.ViewModels
 {
     public class SignUpViewModel : ViewModelBase
     {
-        private DBMockup _db;
+        private readonly DBMockup _db;
+        private readonly TrainingProfileViewModel _trainingDraft;
+        private bool _openingProfile;
         private readonly INavigation _navigation;
 
         private string _firstName = string.Empty;
@@ -175,6 +177,7 @@ namespace FitAgent.ViewModels
         {
             _navigation = navigation;
             _db = new DBMockup();
+            _trainingDraft = new TrainingProfileViewModel(navigation, CompleteRegistration);
             SignUpCommand = new Command(OnSignUp, CanSignUp);
             TogglePasswordCommand = new Command(OnTogglePassword);
             NavigateToSignInCommand = new Command(OnNavigateToSignIn);
@@ -199,32 +202,46 @@ namespace FitAgent.ViewModels
                    IsEmailValid;
         }
 
-        private void OnSignUp()
+        private async void OnSignUp()
         {
-            if (!CanSignUp()) return;
+            if (_openingProfile || !CanSignUp()) return;
             UserName = AuthInput.NormalizeEmail(UserName);
-
             if (_db.EmailExists(UserName))
             {
                 SignUpMessage = AppMessages.EmailAlreadyExists;
                 SignUpMessageColor = Colors.OrangeRed;
                 SignUpMessageVisible = true;
+                return;
             }
-            else
-            {
-                User newUser = new User
-                {
-                    FirstName = FirstName,
-                    LastName = LastName,
-                    UEmail = UserName,
-                    UPassword = UserPassword,
-                    Phone = AuthInput.NormalizePhone(Phone),
-                    UserImageBase64 = UserImageBase64
-                };
 
-                _db.AddUser(newUser);
-                AppNavigation.EnterMainArea(newUser);
+            // Keep both drafts until the user finishes or leaves registration.
+            _openingProfile = true;
+            try
+            {
+                EntryAsPassword = true;
+                await _navigation.PushAsync(new TrainingProfilePage(_trainingDraft));
             }
+            finally
+            {
+                _openingProfile = false;
+            }
+        }
+
+        private void CompleteRegistration(TrainingProfile profile)
+        {
+            var newUser = new User
+            {
+                FirstName = FirstName,
+                LastName = LastName,
+                UEmail = UserName,
+                UPassword = UserPassword,
+                Phone = AuthInput.NormalizePhone(Phone),
+                UserImageBase64 = UserImageBase64,
+                TrainingProfile = profile
+            };
+
+            _db.AddUser(newUser);
+            AppNavigation.EnterMainArea(newUser);
         }
 
         private void OnTogglePassword()
@@ -232,19 +249,6 @@ namespace FitAgent.ViewModels
             EntryAsPassword = !EntryAsPassword;
         }
 
-        // Clear the form when leaving the page.
-        public void ResetForm()
-        {
-            UserImageBase64 = null;
-            FirstName = string.Empty;
-            LastName = string.Empty;
-            UserName = string.Empty;
-            Phone = string.Empty;
-            IsEmailValid = false;
-            UserPassword = string.Empty;
-            EntryAsPassword = true;
-            SignUpMessageVisible = false;
-        }
         public ICommand NavigateToSignInCommand { get; }
 
         private async void OnNavigateToSignIn()

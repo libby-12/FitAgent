@@ -30,6 +30,10 @@
                     <Label
                         Text="Create Account"
                         Style="{StaticResource AuthHeading}" />
+                    <Label Text="Step 1 of 2 · Create your account"
+                           FontSize="13" TextColor="{StaticResource BrandLilac}" />
+                    <ProgressBar Progress="0.5" ProgressColor="{StaticResource BrandPurple}"
+                                 BackgroundColor="{StaticResource BrandOutline}" />
                     <Border
                         Style="{StaticResource AuthField}">
                         <Entry
@@ -150,7 +154,7 @@
                         </ImageButton>
                     </Border>
                     <Button
-                        Text="Sign Up"
+                        Text="Continue"
                         Command="{Binding SignUpCommand}"
                         Style="{StaticResource AuthButton}" />
                     <FlexLayout
